@@ -1,13 +1,13 @@
 /**
- * Toastic Hero Video + Unified 1-Screen Horizontal 3-Variant Exploded Carousel
- * - Hero commercial video plays seamlessly over an instant-LCP WebP poster with WCAG 2.2.2
- *   pause/play toggle, offscreen auto-pause, and prefers-reduced-motion static fallback.
- * - All 3 variants live inside ONE native horizontal scroll-snap carousel (#varian):
- *   swipe/scroll left-right, Prev/Next continuous wrapping controls, variant marker tabs,
- *   keyboard arrows, and deep-link anchors (#egg-beef, #keju-melted, #choco-melted).
- * - Zero eager sprite/cutout requests on load; when #varian enters view or a slide becomes
- *   active, its 16-frame WebP sprite plays an 820ms assembled -> exploded burst and settles
- *   to the crisp full-resolution exploded still with real-shape WebP cutout hover/tap glow.
+ * Toastic Full-Screen Commercial Hero Video + Horizontal 3-Variant Peek & Mouse-Drag Carousel
+ * - Full-screen hero video (100vw x 100svh) with transparent-to-solid overlay header,
+ *   instant-LCP WebP poster, WCAG 2.2.2 pause/play toggle, offscreen auto-pause, and
+ *   prefers-reduced-motion static fallback.
+ * - Unified 1-screen horizontal scroll-snap carousel (#varian) with:
+ *   * Semi-blurred adjacent slide peek on the right edge (and click-to-slide on peeking slide),
+ *   * Native touch/trackpad scroll + full mouse click-and-drag (left & right),
+ *   * Continuous Prev/Next controls, variant marker tabs, keyboard arrows, and deep-link anchors,
+ *   * On-demand 16-frame WebP explode burst + real-shape WebP cutout hover/tap glow + 1px leader line.
  */
 (() => {
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -18,9 +18,18 @@
   const PLAY_ICON =
     '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.4 11.5 7 4 11.6z"/></svg>';
 
+  /* ---------------------------------------------------------------- Transparent-to-Solid Header */
+  function setupOverlayHeader() {
+    const syncHeader = () => {
+      document.documentElement.classList.toggle("is-hero-top", window.scrollY < 36);
+    };
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    syncHeader();
+  }
+
   /* ---------------------------------------------------------------- Hero Commercial Video */
   function setupHeroVideo() {
-    const stage = document.querySelector(".hero__stage--video");
+    const stage = document.querySelector(".hero-fs__media");
     const video = stage?.querySelector(".hero-video");
     const btn = stage?.querySelector("[data-hero-pause]");
     if (!stage || !video) return;
@@ -54,9 +63,11 @@
       btn.addEventListener("click", () => {
         if (video.paused) {
           userPaused = false;
+          syncButton(false);
           tryPlay();
         } else {
           userPaused = true;
+          syncButton(true);
           video.pause();
         }
       });
@@ -101,9 +112,10 @@
 
   /* ---------------------------------------------------------------- Exploded Variant Slide */
   class ExplodedVariantSlide {
-    constructor(slideEl, variant) {
+    constructor(slideEl, variant, isClickSuppressed) {
       this.slide = slideEl;
       this.variant = variant;
+      this.isClickSuppressed = isClickSuppressed;
       this.stage = slideEl.querySelector(".ex-stage");
       this.spriteEl = slideEl.querySelector(".ex-sprite");
       this.glowLayersEl = slideEl.querySelector(".ex-glow-layers");
@@ -202,7 +214,6 @@
 
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
-        // Smooth ease-out cubic burst: energetic split, crisp landing
         const eased = 1 - Math.pow(1 - t, 3);
         this.setProgress(eased);
         if (t < 1) {
@@ -246,10 +257,11 @@
           poly.dataset.partId = part.id;
 
           poly.addEventListener("pointerenter", () => {
-            if (!this.explodedReady) return;
+            if (!this.explodedReady || this.isClickSuppressed()) return;
             this.highlight(part.id, false);
           });
           poly.addEventListener("click", (e) => {
+            if (this.isClickSuppressed()) return;
             e.stopPropagation();
             this.preloadCutouts();
             if (!this.explodedReady) this.snapExploded();
@@ -280,7 +292,7 @@
       this.layerRows.forEach((btn) => {
         const partId = btn.dataset.layerId;
         btn.addEventListener("pointerenter", () => {
-          if (!this.explodedReady) return;
+          if (!this.explodedReady || this.isClickSuppressed()) return;
           this.highlight(partId, false);
         });
         btn.addEventListener("pointerleave", () => {
@@ -291,6 +303,7 @@
           this.highlight(partId, false);
         });
         btn.addEventListener("click", () => {
+          if (this.isClickSuppressed()) return;
           this.preloadCutouts();
           if (!this.explodedReady) this.snapExploded();
           const next = this.lockedPartId === partId ? null : partId;
@@ -302,7 +315,7 @@
 
     _bindStagePointer() {
       this.hitSvg.addEventListener("pointermove", (e) => {
-        if (!this.explodedReady) return;
+        if (!this.explodedReady || this.isClickSuppressed()) return;
         if (e.target.classList.contains("ex-hit-zone")) return;
 
         const rect = this.hitSvg.getBoundingClientRect();
@@ -334,6 +347,7 @@
       });
 
       this.hitSvg.addEventListener("click", (e) => {
+        if (this.isClickSuppressed()) return;
         if (e.target === this.hitSvg && this.lockedPartId) {
           this.lockedPartId = null;
           this.highlight(null, false);
@@ -425,9 +439,10 @@
     }
 
     _drawLeader(part) {
+      // Stage is on the left, recipe ledger is on the right -> leader points rightward to x=1896
       const [ax, ay] = part.anchor;
-      const edgeX = 24;
-      const elbowX = Math.max(edgeX + 40, ax - 150);
+      const edgeX = 1896;
+      const elbowX = Math.min(edgeX - 40, ax + 150);
       const elbowY = Math.max(84, Math.min(996, ay - 22));
 
       this.leaderGroup.style.setProperty("--part-glow", part.glow);
@@ -455,7 +470,7 @@
     }
   }
 
-  /* ---------------------------------------------------------------- Horizontal Variant Carousel */
+  /* ---------------------------------------------------------------- Horizontal Peek + Mouse-Drag Carousel */
   function setupVariantCarousel(variants) {
     const section = document.getElementById("varian");
     if (!section) return;
@@ -469,10 +484,14 @@
     const statusEl = section.querySelector("[data-slide-status]");
     if (!track || !slides.length) return;
 
+    let dragging = false;
+    let suppressClickUntil = 0;
+    const isClickSuppressed = () => dragging || performance.now() < suppressClickUntil;
+
     const controllers = slides.map((slideEl) => {
       const id = slideEl.dataset.variantSlide;
       const variant = variants.find((v) => v.id === id);
-      return variant ? new ExplodedVariantSlide(slideEl, variant) : null;
+      return variant ? new ExplodedVariantSlide(slideEl, variant, isClickSuppressed) : null;
     });
 
     const total = slides.length;
@@ -484,7 +503,13 @@
     let scrollRaf = 0;
     let fallbackTimer = 0;
 
-    const slideOffset = (idx) => slides[idx].offsetLeft - track.offsetLeft;
+    // Account for track left padding so slide i aligns cleanly to scroll-padding-inline
+    const slideOffset = (idx) => {
+      const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      const raw = slides[idx].offsetLeft - track.offsetLeft - padLeft;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      return Math.max(0, Math.min(maxScroll, raw));
+    };
 
     const nearestIndex = () => {
       const sl = track.scrollLeft;
@@ -500,9 +525,9 @@
       return best;
     };
 
-    const syncMarkers = (idx) => {
-      if (idx === shownIdx && markers[idx]?.getAttribute("aria-current") === "true") return;
+    const syncUI = (idx) => {
       shownIdx = idx;
+      slides.forEach((s, i) => s.classList.toggle("is-active-slide", i === idx));
       markers.forEach((btn, i) => {
         if (i === idx) btn.setAttribute("aria-current", "true");
         else btn.removeAttribute("aria-current");
@@ -516,7 +541,7 @@
       const idx = ((targetIdx % total) + total) % total;
       pendingTarget = idx;
       pendingStartX = track.scrollLeft;
-      syncMarkers(idx);
+      syncUI(idx);
 
       const left = slideOffset(idx);
       const useInstant = instant || REDUCED_MQ.matches;
@@ -530,6 +555,7 @@
     };
 
     const onSettled = (userInitiated = true) => {
+      if (dragging) return;
       if (
         pendingTarget !== null &&
         pendingStartX !== null &&
@@ -542,7 +568,7 @@
       const idx = nearestIndex();
       pendingTarget = null;
       pendingStartX = null;
-      syncMarkers(idx);
+      syncUI(idx);
 
       if (idx !== settledIdx) {
         controllers[settledIdx]?.resetHighlight();
@@ -557,12 +583,12 @@
       }
     };
 
-    // Live rAF marker sync while swiping natively; skipped while scripted scroll is in flight
     const onScroll = () => {
       if (pendingTarget === null && !scrollRaf) {
         scrollRaf = requestAnimationFrame(() => {
           scrollRaf = 0;
-          syncMarkers(nearestIndex());
+          const idx = nearestIndex();
+          if (idx !== shownIdx) syncUI(idx);
         });
       }
       if (!("onscrollend" in window)) {
@@ -576,7 +602,83 @@
       track.addEventListener("scrollend", () => onSettled(true));
     }
 
-    // Continuous Prev / Next controls (resolve rapid clicks from pending target)
+    // Mouse Click-and-Drag (works left & right seamlessly without hijacking single clicks!)
+    let pointerDown = false;
+    let startX = 0;
+    let startY = 0;
+    let startScrollLeft = 0;
+    let dragStartIdx = 0;
+    let movedEnough = false;
+
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      pointerDown = true;
+      movedEnough = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startScrollLeft = track.scrollLeft;
+      dragStartIdx = nearestIndex();
+      pendingTarget = null;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!pointerDown) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (!movedEnough) {
+        if (Math.abs(dx) < 8) return;
+        // If user is clearly dragging vertically instead of horizontally, abort drag
+        if (Math.abs(dy) > Math.abs(dx) * 1.35) {
+          pointerDown = false;
+          return;
+        }
+        movedEnough = true;
+        dragging = true;
+        track.classList.add("is-dragging");
+      }
+
+      e.preventDefault();
+      track.scrollLeft = startScrollLeft - dx * 1.15;
+    });
+
+    const finishMouseDrag = (e) => {
+      if (!pointerDown) return;
+      pointerDown = false;
+      if (!movedEnough) return;
+
+      const dx = e.clientX - startX;
+      dragging = false;
+      movedEnough = false;
+      suppressClickUntil = performance.now() + 220;
+      track.classList.remove("is-dragging");
+
+      // Intuitive directional snap: drag left >= 55px -> next slide; drag right >= 55px -> previous slide (wraps cleanly!)
+      let target = nearestIndex();
+      if (dx <= -55) {
+        target = (dragStartIdx + 1) % total;
+      } else if (dx >= 55) {
+        target = (dragStartIdx - 1 + total) % total;
+      }
+      goToSlide(target, false);
+    };
+
+    window.addEventListener("pointerup", finishMouseDrag);
+    window.addEventListener("pointercancel", finishMouseDrag);
+
+    // Click directly on a semi-blurred peeking slide to slide cleanly to it
+    slides.forEach((slideEl, idx) => {
+      slideEl.addEventListener("click", (e) => {
+        if (isClickSuppressed()) return;
+        if (!slideEl.classList.contains("is-active-slide")) {
+          e.preventDefault();
+          e.stopPropagation();
+          goToSlide(idx, false);
+        }
+      });
+    });
+
+    // Continuous Prev / Next controls
     prevBtn?.addEventListener("click", () => {
       const base = pendingTarget !== null ? pendingTarget : nearestIndex();
       goToSlide(base - 1, false);
@@ -593,7 +695,7 @@
       });
     });
 
-    // Keyboard navigation when focused on the track (never overrides nested inputs/buttons)
+    // Keyboard navigation when focused on the track
     track.addEventListener("keydown", (e) => {
       if (e.target !== track) return;
       if (e.key === "ArrowRight") {
@@ -607,7 +709,6 @@
       }
     });
 
-    // Keep slide aligned on viewport resize
     window.addEventListener(
       "resize",
       () => {
@@ -616,7 +717,7 @@
       { passive: true }
     );
 
-    // Trigger initial explode animation once #varian scrolls into view
+    // Trigger initial explode animation once #varian enters viewport
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -627,14 +728,14 @@
             }
           }
         },
-        { threshold: 0.28 }
+        { threshold: 0.25 }
       );
       io.observe(section);
     } else {
       sectionSeen = true;
     }
 
-    // Wire deep-link anchors from nav-cards & footer (#egg-beef, #keju-melted, #choco-melted)
+    // Wire deep-link anchors from nav-cards & footer
     const jumpToVariant = (variantId, scrollPage = true) => {
       const idx = slides.findIndex((s) => s.dataset.variantSlide === variantId);
       if (idx < 0) return false;
@@ -655,15 +756,15 @@
       });
     });
 
-    // Respect initial hash (#keju-melted / #choco-melted) silently on load
+    // Initial active slide sync
     const initialHash = window.location.hash.replace(/^#/, "");
-    if (initialHash) {
-      const idx = slides.findIndex((s) => s.dataset.variantSlide === initialHash);
-      if (idx > 0) {
-        settledIdx = idx;
-        syncMarkers(idx);
-        track.scrollTo({ left: slideOffset(idx), behavior: "auto" });
-      }
+    const hashIdx = initialHash ? slides.findIndex((s) => s.dataset.variantSlide === initialHash) : -1;
+    if (hashIdx > 0) {
+      settledIdx = hashIdx;
+      syncUI(hashIdx);
+      track.scrollTo({ left: slideOffset(hashIdx), behavior: "auto" });
+    } else {
+      syncUI(0);
     }
 
     REDUCED_MQ.addEventListener("change", () => {
@@ -706,6 +807,7 @@
   }
 
   function init() {
+    setupOverlayHeader();
     setupHeroVideo();
     setupNavCurrent();
     const variants = window.TOASTIC_VARIANTS || [];

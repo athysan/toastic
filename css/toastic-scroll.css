@@ -1,50 +1,18 @@
 /*
-  Toastic page CSS — strictly scoped to visual internals (hero video stage, horizontal
-  3-variant exploded carousel, real-shape glow overlays, nav-cards thumbnails, macro strip,
-  and the dealt picture-develops frame).
-  Never overrides system.css / motion.css buttons, nav, grid, or hover micro-interactions.
+  Toastic page CSS — full-screen video hero (100vw x 100svh, Rox-inspired centered lower stack
+  adapted onto warm cream #f4efe5), transparent-to-solid header, horizontal 3-variant peek
+  carousel with semi-blurred adjacent preview + mouse click-and-drag, real-shape glow overlays,
+  nav-cards thumbnails, macro strip, and the dealt picture-develops frame.
+  Never overrides system.css / motion.css buttons, nav layout, grid, or hover micro-interactions.
 */
 
-/* Hero product video stage: aligned to .wrap equal edges, crisp warm cream studio ground */
-.hero--product.hero--video .hero__stage--video:has(> img) {
-  margin-top: var(--s-6);
-  margin-inline: 0;
-  margin-bottom: calc(var(--s-5) - var(--hpadb, 64px));
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  overflow: hidden;
-  isolation: isolate;
+/* Transparent overlay header while at top over the full-screen video hero */
+header.nav {
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
 }
-.hero__stage--video > .hero-poster,
-.hero__stage--video > .hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: 50% 46%;
-  display: block;
-}
-.hero__stage--video > .hero-poster {
-  z-index: 0;
-}
-.hero__stage--video > .hero-video {
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 280ms var(--ease);
-  pointer-events: none;
-}
-.hero__stage--video.is-playing > .hero-video {
-  opacity: 1;
-}
-@media (max-width: 639px) {
-  .hero--product.hero--video .hero__stage--video:has(> img) {
-    flex: none;
-    aspect-ratio: 16 / 10;
-    min-height: 220px;
-    margin-bottom: 0;
-  }
+html.is-hero-top header.nav:not(.is-open, .m-menu-open, :hover, :focus-within) {
+  background: transparent;
+  border-bottom-color: transparent;
 }
 
 /* Active nav section indicator on single-scroll page */
@@ -59,18 +27,205 @@
 /* nav-cards menu panel height */
 .menu-card .panel { --p-h: 180px; }
 
-/* Unified 1-screen horizontal 3-variant slide showcase (#varian) */
+/* ---------------------------------------------------------------- Full-Screen Video Hero */
+main > section.hero.hero--fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-fs__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+  overflow: hidden;
+}
+.hero-fs__media > .hero-poster,
+.hero-fs__media > .hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+}
+.hero-fs__media > .hero-poster {
+  z-index: 0;
+}
+.hero-fs__media > .hero-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+  pointer-events: none;
+}
+.hero-fs__media.is-playing > .hero-video {
+  opacity: 1;
+}
+.hero-fs__veil-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 112px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 239, 229, 0.72) 0%,
+    rgba(244, 239, 229, 0.24) 58%,
+    rgba(244, 239, 229, 0) 100%
+  );
+}
+.hero-fs__veil-bottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: clamp(290px, 46svh, 420px);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(244, 239, 229, 0.98) 0%,
+    rgba(244, 239, 229, 0.92) 48%,
+    rgba(244, 239, 229, 0.48) 76%,
+    rgba(244, 239, 229, 0) 100%
+  );
+}
+.hero-fs__pause {
+  right: 24px;
+  bottom: 24px;
+  z-index: 8;
+}
+main > section.hero.hero--fullscreen > .hero-fs__wrap {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: var(--nav);
+  padding-bottom: clamp(28px, 4.8svh, 48px);
+  pointer-events: none;
+}
+main > section.hero.hero--fullscreen > .hero-fs__wrap > .hero-fs__center {
+  height: auto;
+  flex: none;
+  pointer-events: auto;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  text-align: center;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 780px;
+}
+.hero-fs__kicker {
+  margin: 0;
+  font: 500 var(--t-small)/1.4 var(--font-text);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.hero--fullscreen h1 {
+  margin: 0;
+  font-size: clamp(42px, 4.5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking-xl, -0.016em);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.hero-fs__sub {
+  color: color-mix(in oklab, var(--ink) 56%, var(--muted));
+}
+.hero-fs__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 228px));
+  gap: var(--s-3);
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--s-2);
+}
+/* Rox-inspired balanced equal-width twin CTA blocks on warm cream ground */
+html[data-buttons="block"] .hero-fs__btn-ghost.btn--secondary {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--s-5);
+  border: 1px solid color-mix(in oklab, var(--ink) 32%, transparent);
+  border-radius: var(--r-btn);
+  background: rgba(244, 239, 229, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  text-decoration: none;
+}
+html[data-buttons="block"] .hero-fs__btn-ghost.btn--secondary:hover {
+  background: rgba(244, 239, 229, 0.94);
+  border-color: color-mix(in oklab, var(--ink) 52%, transparent);
+}
+.hero-fs__btn-solid {
+  width: 100%;
+  height: 48px;
+}
+
+@media (max-width: 639px) {
+  main > section.hero.hero--fullscreen {
+    height: 100svh;
+    min-height: 560px;
+  }
+  .hero-fs__media > .hero-poster,
+  .hero-fs__media > .hero-video {
+    object-position: 50% 30%;
+  }
+  .hero-fs__veil-bottom {
+    height: 48svh;
+  }
+  .hero-fs__pause {
+    top: calc(var(--nav) + 12px);
+    right: 16px;
+    bottom: auto;
+  }
+  main > section.hero.hero--fullscreen > .hero-fs__wrap {
+    padding-bottom: 28px;
+  }
+  .hero-fs__center {
+    gap: var(--s-3);
+  }
+  .hero--fullscreen h1 {
+    font-size: clamp(38px, 11vw, 48px);
+  }
+  .hero-fs__actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+  html[data-buttons="block"] .hero-fs__btn-ghost.btn--secondary,
+  .hero-fs__btn-solid {
+    padding: 0 var(--s-3);
+    font-size: var(--t-small);
+  }
+}
+
+/* ---------------------------------------------------------------- Unified 1-Screen Horizontal Peek Carousel (#varian) */
+#varian.variant-showcase {
+  container-type: inline-size;
+  overflow-x: clip;
+}
 .vs-head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-4) var(--gutter);
   flex-wrap: wrap;
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-6);
 }
 .variant-showcase .vs-head .section-head {
   margin-bottom: 0;
-  gap: var(--s-2);
+  gap: 0;
   max-width: 580px;
 }
 .vs-controls {
@@ -157,17 +312,43 @@
   text-align: center;
 }
 
-/* Native horizontal scroll-snap carousel track */
+/* Edge-to-edge stage shell inside #varian using exact 100cqw (zero Windows scrollbar overflow!) */
+.vs-stage-shell {
+  position: relative;
+  width: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+}
+/* Subtle right-edge warm cream fade dissolving the peeking slide organically */
+.vs-stage-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(28px, 4.5cqw, 72px);
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(to left, var(--p-bg) 12%, rgba(244, 239, 229, 0) 100%);
+}
+
+/* Native horizontal scroll-snap track with mouse grab/drag + right-edge peek */
 .vs-track {
+  --vs-pad: max(var(--gut), calc((100cqw - var(--container)) / 2));
+  --vs-peek: clamp(88px, 10cqw, 168px);
   display: flex;
+  gap: clamp(20px, 2.8cqw, 44px);
+  padding-inline: var(--vs-pad);
+  scroll-padding-inline: var(--vs-pad);
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  touch-action: manipulation;
+  touch-action: pan-x pan-y;
+  cursor: grab;
   min-width: 0;
   width: 100%;
+  box-sizing: border-box;
 }
 .vs-track::-webkit-scrollbar {
   display: none;
@@ -177,23 +358,50 @@
     scroll-behavior: smooth;
   }
 }
+.vs-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .vs-track:focus-visible {
   outline: 2px solid var(--action);
-  outline-offset: 6px;
-  border-radius: var(--r-sm);
+  outline-offset: -2px;
 }
+
 .vs-slide {
-  flex: 0 0 100%;
-  min-width: 100%;
-  scroll-snap-align: center;
+  flex: 0 0 calc(min(var(--container), 100cqw - 2 * var(--gut)) - var(--vs-peek));
+  min-width: 0;
+  scroll-snap-align: start;
   scroll-snap-stop: always;
   box-sizing: border-box;
+  transform-origin: left center;
+  transition: opacity 340ms var(--ease), filter 340ms var(--ease), transform 340ms var(--ease);
+}
+/* Semi-blurred subtle visual affordance for adjacent/next slides */
+.vs-slide:not(.is-active-slide) {
+  opacity: 0.44;
+  filter: blur(2.6px) saturate(0.82);
+  transform: scale(0.965);
+  cursor: pointer;
+}
+.vs-slide:not(.is-active-slide):hover {
+  opacity: 0.68;
+  filter: blur(1.4px) saturate(0.92);
+}
+.vs-slide:not(.is-active-slide) .ex-hit-svg,
+.vs-slide:not(.is-active-slide) .ex-layer-btn {
+  pointer-events: none;
+}
+.vs-track.is-dragging .vs-slide {
+  transition: none;
 }
 .vs-slide .variant-grid {
   align-items: start;
 }
 
-/* Left recipe ledger (span-5): open type flush on container left line */
+/* Recipe ledger (span-5 on right side of slide) */
 .ex-ledger {
   display: grid;
   gap: var(--s-4);
@@ -232,7 +440,7 @@
   color: var(--ink);
 }
 
-/* Interactive layer rows: flush on left & right column lines, matches system.css .rows grammar */
+/* Interactive layer rows */
 .ex-layers {
   display: grid;
   margin: 0;
@@ -301,7 +509,7 @@
   }
 }
 
-/* Right exploded-view studio stage (span-7): flat --surface (#e7dfcf), exact 16:9 media inside */
+/* Exploded-view studio stage (span-7 on left side of slide — also peeks on the right for next slide!) */
 .ex-stage {
   position: relative;
   width: 100%;
@@ -331,6 +539,8 @@
   height: 100%;
   display: block;
   object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .ex-sprite {
   position: absolute;
@@ -472,18 +682,21 @@
   font-size: var(--t-small);
 }
 
-/* Ensure close--type XL CTA reaches >=360px on 768px tablet so xl-close sizing stays consistent */
+/* Ensure close--type XL CTA reaches >=360px on 768px tablet */
 @media (min-width: 640px) and (max-width: 1023px) {
   .closing__cta.close--type > .btn--xl:not(.btn--wide) {
     width: min(100%, max(50%, 380px));
   }
 }
 
-/* Tablet (640-1023px): keep every section cleanly inside 1 screen (1024px / 1180px) */
+/* Tablet (640-1023px) */
 @media (min-width: 640px) and (max-width: 1023px) {
   .vs-head {
     margin-bottom: var(--s-4);
     gap: var(--s-3);
+  }
+  .vs-track {
+    --vs-peek: 64px;
   }
   #cara-pesan .section-head,
   #dapur .section-head {
@@ -535,7 +748,7 @@
   }
 }
 
-/* Phone (<= 639px): compact fit with >=44px touch controls and zero sideways page overflow */
+/* Phone (<= 639px) */
 @media (max-width: 639px) {
   .vs-head {
     margin-bottom: var(--s-4);
@@ -555,6 +768,13 @@
     width: 44px;
     height: 44px;
   }
+  .vs-track {
+    --vs-peek: 34px;
+    gap: 16px;
+  }
+  .vs-stage-shell::after {
+    width: 24px;
+  }
   #cara-pesan .section-head,
   #dapur .section-head {
     margin-bottom: var(--s-4);
@@ -562,10 +782,6 @@
   }
   .vs-slide .variant-grid {
     gap: var(--s-4);
-  }
-  /* On phone show the exploded visual FIRST above the recipe ledger so swiping feels immediate */
-  .vs-slide .ex-stage {
-    order: -1;
   }
   .ex-ledger {
     gap: var(--s-3);
@@ -612,13 +828,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__stage--video > .hero-video {
+  .hero-fs__media > .hero-video {
     display: none;
   }
   .ex-dim,
   .ex-leader,
   .vs-tab,
-  .vs-arrow {
+  .vs-arrow,
+  .vs-slide,
+  header.nav {
     transition: none !important;
+  }
+  .vs-slide:not(.is-active-slide) {
+    transform: none;
   }
 }

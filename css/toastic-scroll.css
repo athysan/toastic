@@ -1,0 +1,435 @@
+/*
+  Toastic page CSS — strictly scoped to visual internals (.ex-stage exploded stage & glow overlays),
+  hero phone ratio, nav-cards thumbnails, macro strip, and the dealt picture-develops frame.
+  Never overrides system.css / motion.css buttons, nav, grid, or hover micro-interactions.
+*/
+
+/* Hero product trio stage: seamless blend on --p-bg (#f4efe5) */
+.hero--product .hero__stage > img.is-cutout {
+  object-fit: contain;
+  padding: 0;
+}
+@media (max-width: 639px) {
+  .hero--product .hero__stage { aspect-ratio: 16 / 10; min-height: 200px; }
+}
+
+/* Active nav section indicator on single-scroll page */
+.nav__link.is-current {
+  color: var(--accent);
+}
+.nav__link.is-current::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* nav-cards menu panel height */
+.menu-card .panel { --p-h: 180px; }
+
+/* Variant sections: tight 1-screen editorial rhythm across 1440, 1024, 820, 768, 390 */
+.variant-section .section-head {
+  margin-bottom: var(--s-6);
+}
+.variant-section .variant-grid {
+  align-items: start;
+}
+
+/* Left recipe ledger (span-5): open type flush on container left line */
+.ex-ledger {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+  min-width: 0;
+}
+
+.ex-note {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.ex-note__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.ex-note__title {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: var(--t-card);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.ex-note__meta {
+  font-size: var(--t-small);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.ex-note__desc,
+.ex-note__secret {
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Interactive layer rows: flush on left & right column lines, matches system.css .rows grammar */
+.ex-layers {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.ex-layers > li {
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.ex-layers > li:first-child .ex-layer-btn {
+  padding-top: 0;
+}
+.ex-layer-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+.ex-layer-btn:hover .ex-layer-name,
+.ex-layer-btn:focus-visible .ex-layer-name,
+.ex-layer-btn.is-active .ex-layer-name {
+  color: var(--accent);
+}
+.ex-layer-btn.is-active .ex-layer-name::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: var(--s-2);
+  border-radius: 999px;
+  background: var(--accent);
+  vertical-align: 0.12em;
+}
+.ex-layer-name {
+  font-size: var(--t-body);
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ex-layer-qty {
+  font-size: var(--t-body);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  flex: none;
+  text-align: right;
+}
+@media (max-width: 479px) {
+  .ex-layer-qty {
+    font-size: var(--t-small);
+    white-space: normal;
+    max-width: 12ch;
+  }
+}
+
+/* Right exploded-view studio stage (span-7): flat --surface (#e7dfcf), exact 16:9 media inside */
+.ex-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+@media (min-width: 1024px) {
+  .ex-stage {
+    height: min(490px, 55svh);
+  }
+}
+.ex-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  isolation: isolate;
+}
+.ex-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.ex-sprite {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  display: none;
+  pointer-events: none;
+}
+.ex-sprite.is-scrubbing {
+  display: block;
+}
+
+/* Flat warm veil active ONLY while hovering/locking an ingredient */
+.ex-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(41, 37, 30, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms var(--ease);
+}
+.ex-stage.has-highlight .ex-dim {
+  opacity: 1;
+}
+
+/* Active real-shape transparent PNG cutout mount */
+.ex-glow-layers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.ex-cutout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  filter:
+    brightness(1.12)
+    saturate(1.22)
+    drop-shadow(0 0 12px var(--part-glow, #e5a823))
+    drop-shadow(0 0 28px var(--part-glow, #e5a823));
+}
+
+/* Calibrated 1920x1080 SVG hit polygons & 1px leader line */
+.ex-hit-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+}
+.ex-hit-zone {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.ex-stage:not(.is-exploded) .ex-hit-zone {
+  pointer-events: none;
+  cursor: default;
+}
+.ex-leader {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--ease);
+}
+.ex-leader.is-visible {
+  opacity: 1;
+}
+.ex-leader-line {
+  fill: none;
+  stroke: var(--part-glow, #f5b841);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ex-leader-ring {
+  fill: none;
+  stroke: var(--part-glow, #f5b841);
+  stroke-width: 2.5;
+}
+.ex-leader-dot {
+  fill: #f4efe5;
+  stroke: var(--part-glow, #f5b841);
+  stroke-width: 3;
+}
+
+/* #cara-pesan macro triptych & open form flush on span-7 */
+.po-stack {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+  min-width: 0;
+}
+.po-visual {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 15 / 7;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--p-surface);
+}
+.po-visual > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.po-contact {
+  color: var(--ink);
+  font-size: var(--t-small);
+}
+
+/* Dealt moment: picture-develops frame on #dapur (flush right to container edge) */
+.develop {
+  margin: 0;
+  width: 100%;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--surface);
+  height: min(540px, var(--ly-fit));
+}
+.develop > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rows .rows__name small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--t-small);
+}
+
+/* Ensure close--type XL CTA reaches >=360px on 768px tablet so xl-close sizing stays consistent */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .closing__cta.close--type > .btn--xl:not(.btn--wide) {
+    width: min(100%, max(50%, 380px));
+  }
+}
+
+/* Tablet (640-1023px): keep every section cleanly inside 1 screen (1024px / 1180px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .variant-section .section-head,
+  #cara-pesan .section-head,
+  #dapur .section-head {
+    margin-bottom: var(--s-4);
+    gap: var(--s-2);
+  }
+  .variant-section .variant-grid {
+    gap: var(--s-4);
+  }
+  .ex-ledger {
+    gap: var(--s-3);
+  }
+  .ex-layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .ex-layers > li:nth-child(2) .ex-layer-btn {
+    padding-top: 0;
+  }
+  .ex-stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .ex-media {
+    width: 100%;
+    height: 100%;
+  }
+  .develop {
+    height: 270px;
+    margin-top: var(--s-4);
+  }
+  .po-stack {
+    gap: var(--s-4);
+  }
+  .po-visual {
+    aspect-ratio: 16 / 5;
+    max-height: 145px;
+  }
+  #cara-pesan .stack-6,
+  #dapur .stack-6 > * + * {
+    margin-top: var(--s-3);
+  }
+  #cara-pesan .rows > li,
+  #dapur .rows > li {
+    padding-block: var(--s-2);
+  }
+  #cara-pesan .form {
+    gap: var(--s-2);
+  }
+}
+
+/* Phone (<= 639px): compact 1-screen fit with zero sideways overflow at 320px */
+@media (max-width: 639px) {
+  .variant-section .section-head,
+  #cara-pesan .section-head,
+  #dapur .section-head {
+    margin-bottom: var(--s-4);
+    gap: var(--s-2);
+  }
+  .variant-section .variant-grid {
+    gap: var(--s-4);
+  }
+  .ex-ledger {
+    gap: var(--s-3);
+  }
+  .ex-note {
+    gap: var(--s-1);
+  }
+  .ex-note__desc,
+  .ex-note__secret {
+    font-size: var(--t-small);
+    line-height: 1.4;
+  }
+  .ex-layer-btn {
+    padding: 6px 0;
+  }
+  .develop {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-top: var(--s-4);
+  }
+  .po-stack {
+    gap: var(--s-3);
+  }
+  .po-visual {
+    aspect-ratio: 3 / 2;
+  }
+  #cara-pesan .stack-6,
+  #dapur .stack-6 > * + * {
+    margin-top: var(--s-3);
+  }
+  #cara-pesan .rows > li,
+  #dapur .rows > li {
+    padding-block: var(--s-2);
+  }
+  #cara-pesan .form {
+    gap: var(--s-3);
+  }
+  footer.closing > .wrap {
+    row-gap: var(--s-5);
+  }
+  .closing__cta {
+    gap: var(--s-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-dim,
+  .ex-leader {
+    transition: none !important;
+  }
+}

@@ -1,40 +1,128 @@
 /**
- * Single-Scroll Exploded-View Stage & Real-Shape Hover/Proximity Glow Engine
- * - On initial load (scrollY === 0): zero eager sprite/cutout requests, keeping page
- *   transfer under ~1 MB while every variant displays its crisp responsive exploded still.
- * - As the visitor scrolls: each variant loads its single compact 16-frame WebP sprite
- *   sheet (~180 KiB) and scrubs smoothly from 0% (assembled) -> 100% (exploded). Once
- *   settled (>= 94% exploded), the sprite hides so the full-resolution <img> stands sharp
- *   and real-shape transparent WebP cutouts glow seamlessly on hover, proximity, or tap.
- * - Also marks the active nav section link cleanly while scrolling.
+ * Toastic Hero Video + Unified 1-Screen Horizontal 3-Variant Exploded Carousel
+ * - Hero commercial video plays seamlessly over an instant-LCP WebP poster with WCAG 2.2.2
+ *   pause/play toggle, offscreen auto-pause, and prefers-reduced-motion static fallback.
+ * - All 3 variants live inside ONE native horizontal scroll-snap carousel (#varian):
+ *   swipe/scroll left-right, Prev/Next continuous wrapping controls, variant marker tabs,
+ *   keyboard arrows, and deep-link anchors (#egg-beef, #keju-melted, #choco-melted).
+ * - Zero eager sprite/cutout requests on load; when #varian enters view or a slide becomes
+ *   active, its 16-frame WebP sprite plays an 820ms assembled -> exploded burst and settles
+ *   to the crisp full-resolution exploded still with real-shape WebP cutout hover/tap glow.
  */
 (() => {
   const SVG_NS = "http://www.w3.org/2000/svg";
   const REDUCED_MQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  class ExplodedVariantSection {
-    constructor(sectionEl, variant) {
-      this.section = sectionEl;
-      this.variant = variant;
-      this.stage = sectionEl.querySelector(".ex-stage");
-      this.frameImg = sectionEl.querySelector(".ex-frame-img");
-      this.spriteEl = sectionEl.querySelector(".ex-sprite");
-      this.glowLayersEl = sectionEl.querySelector(".ex-glow-layers");
-      this.hitSvg = sectionEl.querySelector(".ex-hit-svg");
-      this.hitPolygonsEl = sectionEl.querySelector(".ex-hit-polygons");
-      this.leaderGroup = sectionEl.querySelector(".ex-leader");
-      this.leaderRing = sectionEl.querySelector(".ex-leader-ring");
-      this.leaderDot = sectionEl.querySelector(".ex-leader-dot");
-      this.leaderLine = sectionEl.querySelector(".ex-leader-line");
+  const PAUSE_ICON =
+    '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>';
+  const PLAY_ICON =
+    '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.4 11.5 7 4 11.6z"/></svg>';
 
-      this.noteTitle = sectionEl.querySelector("[data-note-title]");
-      this.noteMeta = sectionEl.querySelector("[data-note-meta]");
-      this.noteDesc = sectionEl.querySelector("[data-note-desc]");
-      this.noteSecret = sectionEl.querySelector("[data-note-secret]");
-      this.layerRows = [...sectionEl.querySelectorAll("[data-layer-id]")];
+  /* ---------------------------------------------------------------- Hero Commercial Video */
+  function setupHeroVideo() {
+    const stage = document.querySelector(".hero__stage--video");
+    const video = stage?.querySelector(".hero-video");
+    const btn = stage?.querySelector("[data-hero-pause]");
+    if (!stage || !video) return;
+
+    let userPaused = false;
+    let inView = true;
+
+    const syncButton = (paused) => {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Putar video produk" : "Jeda video produk");
+      btn.innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
+    };
+
+    const tryPlay = () => {
+      if (REDUCED_MQ.matches || userPaused || !inView) return;
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+
+    video.addEventListener("playing", () => {
+      stage.classList.add("is-playing");
+      syncButton(false);
+    });
+
+    video.addEventListener("pause", () => {
+      syncButton(true);
+    });
+
+    if (btn) {
+      btn.addEventListener("click", () => {
+        if (video.paused) {
+          userPaused = false;
+          tryPlay();
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+          if (!inView && !video.paused) {
+            video.pause();
+          } else if (inView && !userPaused && !REDUCED_MQ.matches) {
+            tryPlay();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(stage);
+    }
+
+    if (REDUCED_MQ.matches) {
+      video.pause();
+      stage.classList.remove("is-playing");
+      syncButton(true);
+    } else if (video.readyState >= 2) {
+      stage.classList.add("is-playing");
+      tryPlay();
+    } else {
+      tryPlay();
+    }
+
+    REDUCED_MQ.addEventListener("change", () => {
+      if (REDUCED_MQ.matches) {
+        video.pause();
+        stage.classList.remove("is-playing");
+        syncButton(true);
+      } else if (!userPaused && inView) {
+        tryPlay();
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- Exploded Variant Slide */
+  class ExplodedVariantSlide {
+    constructor(slideEl, variant) {
+      this.slide = slideEl;
+      this.variant = variant;
+      this.stage = slideEl.querySelector(".ex-stage");
+      this.spriteEl = slideEl.querySelector(".ex-sprite");
+      this.glowLayersEl = slideEl.querySelector(".ex-glow-layers");
+      this.hitSvg = slideEl.querySelector(".ex-hit-svg");
+      this.hitPolygonsEl = slideEl.querySelector(".ex-hit-polygons");
+      this.leaderGroup = slideEl.querySelector(".ex-leader");
+      this.leaderRing = slideEl.querySelector(".ex-leader-ring");
+      this.leaderDot = slideEl.querySelector(".ex-leader-dot");
+      this.leaderLine = slideEl.querySelector(".ex-leader-line");
+
+      this.noteTitle = slideEl.querySelector("[data-note-title]");
+      this.noteMeta = slideEl.querySelector("[data-note-meta]");
+      this.noteDesc = slideEl.querySelector("[data-note-desc]");
+      this.noteSecret = slideEl.querySelector("[data-note-secret]");
+      this.layerRows = [...slideEl.querySelectorAll("[data-layer-id]")];
 
       this.spriteReady = false;
       this.spriteLoading = false;
+      this.pendingPlay = false;
       this.cutoutsPreloaded = false;
 
       this.progress = 1;
@@ -42,16 +130,16 @@
       this.explodedReady = true;
       this.activePartId = null;
       this.lockedPartId = null;
+      this.animRaf = 0;
 
       this._buildHitZones();
       this._bindLayerList();
       this._bindStagePointer();
       this._renderNote(null);
 
-      // On-demand cutout warm-up only when user actually interacts with this section
       const warm = () => this.preloadCutouts();
-      this.section.addEventListener("pointerenter", warm, { once: true, passive: true });
-      this.section.addEventListener("focusin", warm, { once: true, passive: true });
+      this.slide.addEventListener("pointerenter", warm, { once: true, passive: true });
+      this.slide.addEventListener("focusin", warm, { once: true, passive: true });
     }
 
     preloadCutouts() {
@@ -64,21 +152,81 @@
       });
     }
 
-    ensureSpriteLoaded() {
-      if (this.spriteReady || this.spriteLoading || REDUCED_MQ.matches) return;
-      if (!this.variant.spriteUrl || !this.spriteEl) return;
+    ensureSpriteLoaded(autoPlay = false) {
+      if (REDUCED_MQ.matches || !this.variant.spriteUrl || !this.spriteEl) return;
+      if (this.spriteReady) {
+        if (autoPlay) this._runExplodeAnimation();
+        return;
+      }
+      if (autoPlay) this.pendingPlay = true;
+      if (this.spriteLoading) return;
       this.spriteLoading = true;
+
       const img = new Image();
       img.decoding = "async";
       img.onload = () => {
         this.spriteReady = true;
         this.spriteLoading = false;
-        this.renderFrame();
+        if (this.pendingPlay) {
+          this.pendingPlay = false;
+          this._runExplodeAnimation();
+        }
       };
       img.onerror = () => {
         this.spriteLoading = false;
+        this.pendingPlay = false;
       };
       img.src = this.variant.spriteUrl;
+    }
+
+    playExplode() {
+      if (REDUCED_MQ.matches) {
+        this.snapExploded();
+        return;
+      }
+      this.lockedPartId = null;
+      this.highlight(null, false);
+      this.ensureSpriteLoaded(true);
+    }
+
+    _runExplodeAnimation() {
+      if (REDUCED_MQ.matches || !this.spriteReady) {
+        this.snapExploded();
+        return;
+      }
+      if (this.animRaf) cancelAnimationFrame(this.animRaf);
+
+      const duration = 820;
+      const start = performance.now();
+      this.setProgress(0);
+
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        // Smooth ease-out cubic burst: energetic split, crisp landing
+        const eased = 1 - Math.pow(1 - t, 3);
+        this.setProgress(eased);
+        if (t < 1) {
+          this.animRaf = requestAnimationFrame(tick);
+        } else {
+          this.animRaf = 0;
+          this.setProgress(1);
+        }
+      };
+      this.animRaf = requestAnimationFrame(tick);
+    }
+
+    snapExploded() {
+      if (this.animRaf) {
+        cancelAnimationFrame(this.animRaf);
+        this.animRaf = 0;
+      }
+      this.pendingPlay = false;
+      this.setProgress(1);
+    }
+
+    resetHighlight() {
+      this.lockedPartId = null;
+      this.highlight(null, false);
     }
 
     _buildHitZones() {
@@ -103,18 +251,21 @@
           });
           poly.addEventListener("click", (e) => {
             e.stopPropagation();
-            if (!this.explodedReady) return;
+            this.preloadCutouts();
+            if (!this.explodedReady) this.snapExploded();
             const next = this.lockedPartId === part.id ? null : part.id;
             this.lockedPartId = next;
             this.highlight(next, Boolean(next));
           });
           poly.addEventListener("focus", () => {
-            if (!this.explodedReady) return;
+            if (!this.explodedReady) this.snapExploded();
             this.highlight(part.id, false);
           });
           poly.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
+              this.preloadCutouts();
+              if (!this.explodedReady) this.snapExploded();
               const next = this.lockedPartId === part.id ? null : part.id;
               this.lockedPartId = next;
               this.highlight(next, Boolean(next));
@@ -136,14 +287,12 @@
           this.clearHover();
         });
         btn.addEventListener("focus", () => {
-          if (!this.explodedReady) return;
+          if (!this.explodedReady) this.snapExploded();
           this.highlight(partId, false);
         });
         btn.addEventListener("click", () => {
           this.preloadCutouts();
-          if (!this.explodedReady) {
-            this.setProgress(1);
-          }
+          if (!this.explodedReady) this.snapExploded();
           const next = this.lockedPartId === partId ? null : partId;
           this.lockedPartId = next;
           this.highlight(next, Boolean(next));
@@ -195,7 +344,7 @@
     setProgress(p) {
       const clamped = Math.max(0, Math.min(1, p));
       this.progress = clamped;
-      const ready = clamped >= 0.90;
+      const ready = clamped >= 0.92;
       if (ready !== this.explodedReady) {
         this.explodedReady = ready;
         this.stage.classList.toggle("is-exploded", ready);
@@ -304,27 +453,233 @@
         this.noteSecret.textContent = part.secret;
       }
     }
-
-    computeScrollProgress() {
-      if (REDUCED_MQ.matches) return 1;
-      const rect = this.section.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      const startY = vh * 0.92;
-      const endY = vh * 0.14;
-      const raw = (startY - rect.top) / Math.max(1, startY - endY);
-      const clamped = Math.max(0, Math.min(1, raw));
-      return 1 - Math.pow(1 - clamped, 2.2);
-    }
   }
 
+  /* ---------------------------------------------------------------- Horizontal Variant Carousel */
+  function setupVariantCarousel(variants) {
+    const section = document.getElementById("varian");
+    if (!section) return;
+
+    const track = section.querySelector(".vs-track");
+    const slides = [...section.querySelectorAll(".vs-slide")];
+    const markers = [...section.querySelectorAll("[data-slide-to]")];
+    const prevBtn = section.querySelector('[data-direction="previous"]');
+    const nextBtn = section.querySelector('[data-direction="next"]');
+    const counterEl = section.querySelector("[data-slide-counter]");
+    const statusEl = section.querySelector("[data-slide-status]");
+    if (!track || !slides.length) return;
+
+    const controllers = slides.map((slideEl) => {
+      const id = slideEl.dataset.variantSlide;
+      const variant = variants.find((v) => v.id === id);
+      return variant ? new ExplodedVariantSlide(slideEl, variant) : null;
+    });
+
+    const total = slides.length;
+    let settledIdx = 0;
+    let shownIdx = 0;
+    let pendingTarget = null;
+    let pendingStartX = null;
+    let sectionSeen = false;
+    let scrollRaf = 0;
+    let fallbackTimer = 0;
+
+    const slideOffset = (idx) => slides[idx].offsetLeft - track.offsetLeft;
+
+    const nearestIndex = () => {
+      const sl = track.scrollLeft;
+      let best = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < total; i++) {
+        const d = Math.abs(slideOffset(i) - sl);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    };
+
+    const syncMarkers = (idx) => {
+      if (idx === shownIdx && markers[idx]?.getAttribute("aria-current") === "true") return;
+      shownIdx = idx;
+      markers.forEach((btn, i) => {
+        if (i === idx) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+      });
+      if (counterEl) {
+        counterEl.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      }
+    };
+
+    const goToSlide = (targetIdx, instant = false) => {
+      const idx = ((targetIdx % total) + total) % total;
+      pendingTarget = idx;
+      pendingStartX = track.scrollLeft;
+      syncMarkers(idx);
+
+      const left = slideOffset(idx);
+      const useInstant = instant || REDUCED_MQ.matches;
+      track.scrollTo({ left, behavior: useInstant ? "auto" : "smooth" });
+
+      if (useInstant || Math.abs(left - track.scrollLeft) < 2) {
+        pendingTarget = null;
+        pendingStartX = null;
+        onSettled(true);
+      }
+    };
+
+    const onSettled = (userInitiated = true) => {
+      if (
+        pendingTarget !== null &&
+        pendingStartX !== null &&
+        Math.abs(track.scrollLeft - pendingStartX) < 1 &&
+        Math.abs(track.scrollLeft - slideOffset(pendingTarget)) > 2
+      ) {
+        return;
+      }
+
+      const idx = nearestIndex();
+      pendingTarget = null;
+      pendingStartX = null;
+      syncMarkers(idx);
+
+      if (idx !== settledIdx) {
+        controllers[settledIdx]?.resetHighlight();
+        settledIdx = idx;
+        if (sectionSeen) {
+          controllers[idx]?.playExplode();
+        }
+        if (userInitiated && statusEl) {
+          const name = controllers[idx]?.variant.name || `Varian ${idx + 1}`;
+          statusEl.textContent = `Slide ${idx + 1} dari ${total}: ${name}`;
+        }
+      }
+    };
+
+    // Live rAF marker sync while swiping natively; skipped while scripted scroll is in flight
+    const onScroll = () => {
+      if (pendingTarget === null && !scrollRaf) {
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          syncMarkers(nearestIndex());
+        });
+      }
+      if (!("onscrollend" in window)) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(() => onSettled(true), 140);
+      }
+    };
+
+    track.addEventListener("scroll", onScroll, { passive: true });
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", () => onSettled(true));
+    }
+
+    // Continuous Prev / Next controls (resolve rapid clicks from pending target)
+    prevBtn?.addEventListener("click", () => {
+      const base = pendingTarget !== null ? pendingTarget : nearestIndex();
+      goToSlide(base - 1, false);
+    });
+    nextBtn?.addEventListener("click", () => {
+      const base = pendingTarget !== null ? pendingTarget : nearestIndex();
+      goToSlide(base + 1, false);
+    });
+
+    markers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.slideTo || "0", 10);
+        goToSlide(idx, false);
+      });
+    });
+
+    // Keyboard navigation when focused on the track (never overrides nested inputs/buttons)
+    track.addEventListener("keydown", (e) => {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const base = pendingTarget !== null ? pendingTarget : nearestIndex();
+        goToSlide(base + 1, false);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const base = pendingTarget !== null ? pendingTarget : nearestIndex();
+        goToSlide(base - 1, false);
+      }
+    });
+
+    // Keep slide aligned on viewport resize
+    window.addEventListener(
+      "resize",
+      () => {
+        track.scrollTo({ left: slideOffset(settledIdx), behavior: "auto" });
+      },
+      { passive: true }
+    );
+
+    // Trigger initial explode animation once #varian scrolls into view
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting && !sectionSeen) {
+            sectionSeen = true;
+            if (!REDUCED_MQ.matches && window.scrollY > 40) {
+              controllers[settledIdx]?.playExplode();
+            }
+          }
+        },
+        { threshold: 0.28 }
+      );
+      io.observe(section);
+    } else {
+      sectionSeen = true;
+    }
+
+    // Wire deep-link anchors from nav-cards & footer (#egg-beef, #keju-melted, #choco-melted)
+    const jumpToVariant = (variantId, scrollPage = true) => {
+      const idx = slides.findIndex((s) => s.dataset.variantSlide === variantId);
+      if (idx < 0) return false;
+      sectionSeen = true;
+      if (scrollPage) {
+        section.scrollIntoView({ behavior: REDUCED_MQ.matches ? "auto" : "smooth", block: "start" });
+      }
+      goToSlide(idx, !scrollPage);
+      return true;
+    };
+
+    document.querySelectorAll("[data-variant-link]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const targetId = link.dataset.variantLink;
+        if (targetId && jumpToVariant(targetId, true)) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    // Respect initial hash (#keju-melted / #choco-melted) silently on load
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (initialHash) {
+      const idx = slides.findIndex((s) => s.dataset.variantSlide === initialHash);
+      if (idx > 0) {
+        settledIdx = idx;
+        syncMarkers(idx);
+        track.scrollTo({ left: slideOffset(idx), behavior: "auto" });
+      }
+    }
+
+    REDUCED_MQ.addEventListener("change", () => {
+      if (REDUCED_MQ.matches) {
+        controllers.forEach((c) => c?.snapExploded());
+      }
+    });
+  }
+
+  /* ---------------------------------------------------------------- Active Nav Section Link */
   function setupNavCurrent() {
     const links = [...document.querySelectorAll("header.nav .nav__links > .nav__item > .nav__link")];
     if (!links.length) return;
 
     const map = [
-      { id: "egg-beef", link: links.find((a) => a.getAttribute("href") === "#egg-beef") },
-      { id: "keju-melted", link: links.find((a) => a.getAttribute("href") === "#egg-beef") },
-      { id: "choco-melted", link: links.find((a) => a.getAttribute("href") === "#egg-beef") },
+      { id: "varian", link: links.find((a) => a.getAttribute("href") === "#varian") },
       { id: "cara-pesan", link: links.find((a) => a.getAttribute("href") === "#cara-pesan") },
       { id: "dapur", link: links.find((a) => a.getAttribute("href") === "#dapur") },
       { id: "contact", link: links.find((a) => a.getAttribute("href") === "#contact") },
@@ -351,42 +706,12 @@
   }
 
   function init() {
+    setupHeroVideo();
     setupNavCurrent();
-
     const variants = window.TOASTIC_VARIANTS || [];
-    if (!variants.length) return;
-
-    const controllers = [];
-    variants.forEach((v) => {
-      const sec = document.getElementById(v.id);
-      if (sec) controllers.push(new ExplodedVariantSection(sec, v));
-    });
-    if (!controllers.length) return;
-
-    let rafId = 0;
-    const syncAll = () => {
-      rafId = 0;
-      const vh = window.innerHeight || 900;
-      controllers.forEach((ctrl) => {
-        const rect = ctrl.section.getBoundingClientRect();
-        // Lazily load the 16-frame WebP sprite only once scrolling nears this section
-        if (window.scrollY > 40 && rect.top < vh * 1.4 && rect.bottom > -vh * 0.4) {
-          ctrl.ensureSpriteLoaded();
-        }
-        ctrl.setProgress(ctrl.computeScrollProgress());
-      });
-    };
-
-    const scheduleSync = () => {
-      if (!rafId) rafId = requestAnimationFrame(syncAll);
-    };
-
-    window.addEventListener("scroll", scheduleSync, { passive: true });
-    window.addEventListener("resize", scheduleSync, { passive: true });
-    REDUCED_MQ.addEventListener("change", () => {
-      controllers.forEach((c) => c.renderFrame());
-      scheduleSync();
-    });
+    if (variants.length) {
+      setupVariantCarousel(variants);
+    }
   }
 
   if (document.readyState === "loading") {

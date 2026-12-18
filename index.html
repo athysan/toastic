@@ -6,7 +6,6 @@
 <title>Toastic: roti bakar brioche PO H-1 untuk mahasiswa</title>
 <meta name="description" content="Roti bakar brioche isi lumer tiga varian dengan harga Rp 15.000 per box. Pesan PO H-1 lewat WhatsApp, diantar hangat ke kampus dan kos.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://athysan.github.io/toastic/">
 <meta property="og:title" content="Toastic: roti bakar brioche PO H-1 untuk mahasiswa">
 <meta property="og:description" content="Tiga varian roti bakar brioche isi lumer, Rp 15.000 per box, antar langsung ke kampus dalam tas termal.">
 <meta property="og:image" content="https://athysan.github.io/toastic/share.jpg">
@@ -57,20 +56,20 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Toastic</a>
     <nav class="nav__links" aria-label="Navigasi utama">
       <div class="nav__item">
-        <a class="nav__link" href="#egg-beef">Varian <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="#varian">Varian <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
-            <a class="menu-card span-4" href="#egg-beef">
+            <a class="menu-card span-4" href="#egg-beef" data-variant-link="egg-beef">
               <div class="panel"><img class="frame__img" src="assets/stills-light/thumb-egg-beef.webp" alt="Roti bakar brioche Toastic Egg Beef" width="640" height="480" fetchpriority="low" loading="lazy" data-source="client" data-subject="Varian Egg Beef"></div>
               <span class="t-card">Egg Beef</span>
               <span class="t-small muted">Telur lembut, smoked beef lada hitam, saus creamy</span>
             </a>
-            <a class="menu-card span-4" href="#keju-melted">
+            <a class="menu-card span-4" href="#keju-melted" data-variant-link="keju-melted">
               <div class="panel"><img class="frame__img" src="assets/stills-light/thumb-keju-melted.webp" alt="Roti bakar brioche Toastic Keju Melted" width="640" height="480" fetchpriority="low" loading="lazy" data-source="client" data-subject="Varian Keju Melted"></div>
               <span class="t-card">Keju Melted</span>
               <span class="t-small muted">Saus keju spready 25°C dan quick melt panggang</span>
             </a>
-            <a class="menu-card span-4" href="#choco-melted">
+            <a class="menu-card span-4" href="#choco-melted" data-variant-link="choco-melted">
               <div class="panel"><img class="frame__img" src="assets/stills-light/thumb-choco-melted.webp" alt="Roti bakar brioche Toastic Choco Melted" width="640" height="480" fetchpriority="low" loading="lazy" data-source="client" data-subject="Varian Choco Melted"></div>
               <span class="t-card">Choco Melted</span>
               <span class="t-small muted">Ganache dark compound anti-beku dan choco chips</span>
@@ -92,8 +91,8 @@
 </header>
 
 <main id="top">
-  <!-- Screen 1: Product Hero on flat warm limewash ground (#f4efe5) -->
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+  <!-- Screen 1: Product Hero with Commercial Burst Video on warm limewash ground (#f4efe5) -->
+  <section class="hero hero--product hero--video" data-enter aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text hero__in">
         <div class="hero__head">
@@ -103,152 +102,172 @@
           </div>
           <div class="btn-row">
             <a class="btn btn--primary" href="#cara-pesan">Pesan PO H-1<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-            <a class="btn btn--secondary" href="#egg-beef">Bedah tiga varian</a>
+            <a class="btn btn--secondary" href="#varian">Bedah tiga varian</a>
           </div>
         </div>
-        <div class="hero__stage">
-          <img class="is-cutout" src="assets/stills-light/hero-trio.webp" srcset="assets/stills-light/hero-trio-720.webp 720w, assets/stills-light/hero-trio.webp 1600w" sizes="(max-width: 639px) 92vw, 1280px" alt="Tiga box roti bakar brioche Toastic varian Keju Melted, Egg Beef, dan Choco Melted" width="1600" height="760" fetchpriority="high" data-source="client" data-subject="Tiga varian roti bakar brioche Toastic">
+        <div class="hero__stage hero__stage--video">
+          <img class="hero-poster" src="assets/stills-light/hero-video-poster.webp" srcset="assets/stills-light/hero-video-poster-720.webp 720w, assets/stills-light/hero-video-poster.webp 1280w" sizes="(max-width: 639px) 92vw, 1280px" alt="Tiga box roti bakar brioche Toastic varian Keju Melted, Egg Beef, dan Choco Melted berjejer di meja studio" width="1280" height="720" fetchpriority="high" data-source="client" data-subject="Tiga varian roti bakar brioche Toastic">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/stills-light/hero-video-poster.webp" width="1280" height="720" aria-label="Video produk ledakan isi tiga varian roti bakar Toastic diikuti tampilan ketiganya berjejer">
+            <source src="assets/videos/toastic-hero.mp4" type="video/mp4">
+          </video>
+          <button class="loop-pause" type="button" data-hero-pause aria-label="Jeda video produk" aria-pressed="false">
+            <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Screen 2: Single-Scroll Exploded View — Roti bakar Egg Beef -->
-  <section class="section variant-section" id="egg-beef" aria-labelledby="egg-beef-h">
+  <!-- Screen 2: Unified 1-Screen Horizontal 3-Variant Slide Showcase -->
+  <section class="section variant-showcase" id="varian" aria-roledescription="carousel" aria-labelledby="varian-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="egg-beef-h">Varian roti bakar Egg Beef</h2>
-        <p>Brioche terbelah mengikuti guliran halaman; arahkan kursor atau sentuh tiap bahan untuk melihat takaran dan rahasia dapur.</p>
+      <div class="vs-head">
+        <div class="section-head">
+          <h2 id="varian-h">Tiga varian roti bakar Toastic</h2>
+          <p>Geser ke kiri untuk berpindah varian; arahkan kursor atau sentuh tiap bahan untuk melihat takaran dan rahasia dapur.</p>
+        </div>
+        <div class="vs-controls">
+          <nav class="vs-markers" aria-label="Pilih varian roti bakar">
+            <button class="vs-tab" type="button" data-slide-to="0" aria-current="true">Egg Beef</button>
+            <button class="vs-tab" type="button" data-slide-to="1">Keju Melted</button>
+            <button class="vs-tab" type="button" data-slide-to="2">Choco Melted</button>
+          </nav>
+          <div class="vs-nav">
+            <button class="vs-arrow" type="button" data-direction="previous" aria-label="Varian sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="vs-counter" data-slide-counter aria-hidden="true">01 / 03</span>
+            <button class="vs-arrow" type="button" data-direction="next" aria-label="Varian berikutnya">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="grid variant-grid">
-        <div class="ex-ledger span-5">
-          <div class="ex-note" aria-live="polite">
-            <div class="ex-note__head">
-              <h3 class="ex-note__title" data-note-title>Resep roti bakar Egg Beef</h3>
-              <span class="ex-note__meta" data-note-meta>6 lapisan · Modal bahan ~Rp 11.650</span>
+
+      <div class="vs-track" tabindex="0" role="group" aria-label="Slide tiga varian roti bakar Toastic">
+        <!-- Slide 1: Egg Beef -->
+        <article class="vs-slide" id="egg-beef" role="group" aria-roledescription="slide" aria-label="1 dari 3: Egg Beef" data-variant-slide="egg-beef">
+          <div class="grid variant-grid">
+            <div class="ex-ledger span-5">
+              <div class="ex-note" aria-live="polite">
+                <div class="ex-note__head">
+                  <h3 class="ex-note__title" data-note-title>Resep roti bakar Egg Beef</h3>
+                  <span class="ex-note__meta" data-note-meta>6 lapisan · Modal bahan ~Rp 11.650</span>
+                </div>
+                <p class="ex-note__desc" data-note-desc>Telur orak-arik lembut kocok susu UHT, tumisan smoked beef lada hitam, selada segar, dan saus creamy gurih di dalam brioche U-pocket.</p>
+                <p class="ex-note__secret" data-note-secret>Smoked beef dipotong seukuran gigitan sebelum ditumis agar tidak ketarik utuh saat dimakan, sementara telur diangkat saat permukaannya masih basah.</p>
+              </div>
+              <ul class="ex-layers" aria-label="Lapisan Egg Beef">
+                <li><button class="ex-layer-btn" type="button" data-layer-id="creamy-sauce" aria-pressed="false"><span class="ex-layer-name">Saus creamy gurih</span><span class="ex-layer-qty">20 gr</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="greens" aria-pressed="false"><span class="ex-layer-name">Selada dan daun bawang</span><span class="ex-layer-qty">1 lembar</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="smoked-beef" aria-pressed="false"><span class="ex-layer-name">Tumisan smoked beef</span><span class="ex-layer-qty">25 gr</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="scrambled-egg" aria-pressed="false"><span class="ex-layer-name">Soft scrambled egg</span><span class="ex-layer-qty">1 telur + UHT</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="brioche" aria-pressed="false"><span class="ex-layer-name">Roti brioche U-pocket</span><span class="ex-layer-qty">3,5–4 cm</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="box" aria-pressed="false"><span class="ex-layer-name">Box genggam dan kertas roti</span><span class="ex-layer-qty">Food-grade</span></button></li>
+              </ul>
             </div>
-            <p class="ex-note__desc" data-note-desc>Telur orak-arik lembut kocok susu UHT, tumisan smoked beef lada hitam, selada segar, dan saus creamy gurih di dalam brioche U-pocket.</p>
-            <p class="ex-note__secret" data-note-secret>Smoked beef dipotong seukuran gigitan sebelum ditumis agar tidak ketarik utuh saat dimakan, sementara telur diangkat saat permukaannya masih basah.</p>
+            <div class="ex-stage span-7 is-exploded" data-variant="egg-beef">
+              <div class="ex-media">
+                <img class="ex-frame-img" src="assets/stills-light/egg-beef-exploded.webp" srcset="assets/stills-light/egg-beef-exploded-720.webp 720w, assets/stills-light/egg-beef-exploded.webp 1280w" sizes="(max-width: 639px) 92vw, 740px" alt="Tampilan urai enam lapisan roti bakar brioche Toastic Egg Beef" width="1280" height="720" loading="lazy" data-source="client" data-subject="Exploded view Egg Beef">
+                <div class="ex-sprite" aria-hidden="true"></div>
+                <div class="ex-dim" aria-hidden="true"></div>
+                <div class="ex-glow-layers" aria-hidden="true"></div>
+                <svg class="ex-hit-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Area sorot lapisan Egg Beef">
+                  <g class="ex-hit-polygons"></g>
+                  <g class="ex-leader" aria-hidden="true">
+                    <polyline class="ex-leader-line" points=""></polyline>
+                    <circle class="ex-leader-ring" r="18" cx="0" cy="0"></circle>
+                    <circle class="ex-leader-dot" r="6" cx="0" cy="0"></circle>
+                  </g>
+                </svg>
+              </div>
+            </div>
           </div>
-          <ul class="ex-layers" aria-label="Lapisan Egg Beef">
-            <li><button class="ex-layer-btn" type="button" data-layer-id="creamy-sauce" aria-pressed="false"><span class="ex-layer-name">Saus creamy gurih</span><span class="ex-layer-qty">20 gr</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="greens" aria-pressed="false"><span class="ex-layer-name">Selada dan daun bawang</span><span class="ex-layer-qty">1 lembar</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="smoked-beef" aria-pressed="false"><span class="ex-layer-name">Tumisan smoked beef</span><span class="ex-layer-qty">25 gr</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="scrambled-egg" aria-pressed="false"><span class="ex-layer-name">Soft scrambled egg</span><span class="ex-layer-qty">1 telur + UHT</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="brioche" aria-pressed="false"><span class="ex-layer-name">Roti brioche U-pocket</span><span class="ex-layer-qty">3,5–4 cm</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="box" aria-pressed="false"><span class="ex-layer-name">Box genggam dan kertas roti</span><span class="ex-layer-qty">Food-grade</span></button></li>
-          </ul>
-        </div>
-        <div class="ex-stage span-7 is-exploded" data-variant="egg-beef">
-          <div class="ex-media">
-            <img class="ex-frame-img" src="assets/stills-light/egg-beef-exploded.webp" srcset="assets/stills-light/egg-beef-exploded-720.webp 720w, assets/stills-light/egg-beef-exploded.webp 1280w" sizes="(max-width: 639px) 92vw, 740px" alt="Tampilan urai enam lapisan roti bakar brioche Toastic Egg Beef" width="1280" height="720" loading="lazy" data-source="client" data-subject="Exploded view Egg Beef">
-            <div class="ex-sprite" aria-hidden="true"></div>
-            <div class="ex-dim" aria-hidden="true"></div>
-            <div class="ex-glow-layers" aria-hidden="true"></div>
-            <svg class="ex-hit-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Area sorot lapisan Egg Beef">
-              <g class="ex-hit-polygons"></g>
-              <g class="ex-leader" aria-hidden="true">
-                <polyline class="ex-leader-line" points=""></polyline>
-                <circle class="ex-leader-ring" r="18" cx="0" cy="0"></circle>
-                <circle class="ex-leader-dot" r="6" cx="0" cy="0"></circle>
-              </g>
-            </svg>
+        </article>
+
+        <!-- Slide 2: Keju Melted -->
+        <article class="vs-slide" id="keju-melted" role="group" aria-roledescription="slide" aria-label="2 dari 3: Keju Melted" data-variant-slide="keju-melted">
+          <div class="grid variant-grid">
+            <div class="ex-ledger span-5">
+              <div class="ex-note" aria-live="polite">
+                <div class="ex-note__head">
+                  <h3 class="ex-note__title" data-note-title>Resep roti bakar Keju Melted</h3>
+                  <span class="ex-note__meta" data-note-meta>5 lapisan · Modal bahan ~Rp 11.000</span>
+                </div>
+                <p class="ex-note__desc" data-note-desc>Saus keju spready yang tetap cair pada 25°C dipadukan parutan keju quick melt panggang dan taburan parsley kering.</p>
+                <p class="ex-note__secret" data-note-secret>Keju oles mengandung garam pengemulsi sodium phosphate yang menjaga lemak dan susu tetap menyatu cair saat suhu turun di jalan.</p>
+              </div>
+              <ul class="ex-layers" aria-label="Lapisan Keju Melted">
+                <li><button class="ex-layer-btn" type="button" data-layer-id="parsley" aria-pressed="false"><span class="ex-layer-name">Taburan parsley kering</span><span class="ex-layer-qty">Sejumput</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="quick-melt" aria-pressed="false"><span class="ex-layer-name">Keju quick melt panggang</span><span class="ex-layer-qty">10–15 gr</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="cheese-sauce" aria-pressed="false"><span class="ex-layer-name">Saus keju spready</span><span class="ex-layer-qty">2,5 sdm</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="brioche" aria-pressed="false"><span class="ex-layer-name">Roti brioche U-pocket</span><span class="ex-layer-qty">3,5–4 cm</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="box" aria-pressed="false"><span class="ex-layer-name">Box genggam dan kertas roti</span><span class="ex-layer-qty">Food-grade</span></button></li>
+              </ul>
+            </div>
+            <div class="ex-stage span-7 is-exploded" data-variant="keju-melted">
+              <div class="ex-media">
+                <img class="ex-frame-img" src="assets/stills-light/keju-melted-exploded.webp" srcset="assets/stills-light/keju-melted-exploded-720.webp 720w, assets/stills-light/keju-melted-exploded.webp 1280w" sizes="(max-width: 639px) 92vw, 740px" alt="Tampilan urai lima lapisan roti bakar brioche Toastic Keju Melted" width="1280" height="720" loading="lazy" data-source="client" data-subject="Exploded view Keju Melted">
+                <div class="ex-sprite" aria-hidden="true"></div>
+                <div class="ex-dim" aria-hidden="true"></div>
+                <div class="ex-glow-layers" aria-hidden="true"></div>
+                <svg class="ex-hit-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Area sorot lapisan Keju Melted">
+                  <g class="ex-hit-polygons"></g>
+                  <g class="ex-leader" aria-hidden="true">
+                    <polyline class="ex-leader-line" points=""></polyline>
+                    <circle class="ex-leader-ring" r="18" cx="0" cy="0"></circle>
+                    <circle class="ex-leader-dot" r="6" cx="0" cy="0"></circle>
+                  </g>
+                </svg>
+              </div>
+            </div>
           </div>
-        </div>
+        </article>
+
+        <!-- Slide 3: Choco Melted -->
+        <article class="vs-slide" id="choco-melted" role="group" aria-roledescription="slide" aria-label="3 dari 3: Choco Melted" data-variant-slide="choco-melted">
+          <div class="grid variant-grid">
+            <div class="ex-ledger span-5">
+              <div class="ex-note" aria-live="polite">
+                <div class="ex-note__head">
+                  <h3 class="ex-note__title" data-note-title>Resep roti bakar Choco Melted</h3>
+                  <span class="ex-note__meta" data-note-meta>4 lapisan · Modal bahan ~Rp 10.250</span>
+                </div>
+                <p class="ex-note__desc" data-note-desc>Ganache dark compound chocolate mengilap yang dituang bertahap setelah roti matang, ditutup taburan choco chips renyah.</p>
+                <p class="ex-note__secret" data-note-secret>Tambahan 5 ml minyak nabati netral menurunkan titik beku cokelat sehingga ganache tetap lembut di suhu ruang kelas ber-AC.</p>
+              </div>
+              <ul class="ex-layers" aria-label="Lapisan Choco Melted">
+                <li><button class="ex-layer-btn" type="button" data-layer-id="choco-chips" aria-pressed="false"><span class="ex-layer-name">Choco chips dan crumbles</span><span class="ex-layer-qty">5 gr</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="choco-ganache" aria-pressed="false"><span class="ex-layer-name">Silky choco ganache</span><span class="ex-layer-qty">2,5 sdm</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="brioche" aria-pressed="false"><span class="ex-layer-name">Roti brioche U-pocket</span><span class="ex-layer-qty">3,5–4 cm</span></button></li>
+                <li><button class="ex-layer-btn" type="button" data-layer-id="box" aria-pressed="false"><span class="ex-layer-name">Box genggam dan kertas roti</span><span class="ex-layer-qty">Food-grade</span></button></li>
+              </ul>
+            </div>
+            <div class="ex-stage span-7 is-exploded" data-variant="choco-melted">
+              <div class="ex-media">
+                <img class="ex-frame-img" src="assets/stills-light/choco-melted-exploded.webp" srcset="assets/stills-light/choco-melted-exploded-720.webp 720w, assets/stills-light/choco-melted-exploded.webp 1280w" sizes="(max-width: 639px) 92vw, 740px" alt="Tampilan urai empat lapisan roti bakar brioche Toastic Choco Melted" width="1280" height="720" loading="lazy" data-source="client" data-subject="Exploded view Choco Melted">
+                <div class="ex-sprite" aria-hidden="true"></div>
+                <div class="ex-dim" aria-hidden="true"></div>
+                <div class="ex-glow-layers" aria-hidden="true"></div>
+                <svg class="ex-hit-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Area sorot lapisan Choco Melted">
+                  <g class="ex-hit-polygons"></g>
+                  <g class="ex-leader" aria-hidden="true">
+                    <polyline class="ex-leader-line" points=""></polyline>
+                    <circle class="ex-leader-ring" r="18" cx="0" cy="0"></circle>
+                    <circle class="ex-leader-dot" r="6" cx="0" cy="0"></circle>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
+
+      <p class="sr-only" role="status" aria-live="polite" data-slide-status></p>
     </div>
   </section>
 
-  <!-- Screen 3: Single-Scroll Exploded View — Roti bakar Keju Melted -->
-  <section class="section variant-section" id="keju-melted" aria-labelledby="keju-melted-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="keju-melted-h">Varian roti bakar Keju Melted</h2>
-        <p>Dua lapisan keju dengan titik leleh berbeda agar tetap cair pada suhu ruang 25°C tanpa mengaret saat tiba di kampus.</p>
-      </div>
-      <div class="grid variant-grid">
-        <div class="ex-ledger span-5">
-          <div class="ex-note" aria-live="polite">
-            <div class="ex-note__head">
-              <h3 class="ex-note__title" data-note-title>Resep roti bakar Keju Melted</h3>
-              <span class="ex-note__meta" data-note-meta>5 lapisan · Modal bahan ~Rp 11.000</span>
-            </div>
-            <p class="ex-note__desc" data-note-desc>Saus keju spready yang tetap cair pada 25°C dipadukan parutan keju quick melt panggang dan taburan parsley kering.</p>
-            <p class="ex-note__secret" data-note-secret>Keju oles mengandung garam pengemulsi sodium phosphate yang menjaga lemak dan susu tetap menyatu cair saat suhu turun di jalan.</p>
-          </div>
-          <ul class="ex-layers" aria-label="Lapisan Keju Melted">
-            <li><button class="ex-layer-btn" type="button" data-layer-id="parsley" aria-pressed="false"><span class="ex-layer-name">Taburan parsley kering</span><span class="ex-layer-qty">Sejumput</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="quick-melt" aria-pressed="false"><span class="ex-layer-name">Keju quick melt panggang</span><span class="ex-layer-qty">10–15 gr</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="cheese-sauce" aria-pressed="false"><span class="ex-layer-name">Saus keju spready</span><span class="ex-layer-qty">2,5 sdm</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="brioche" aria-pressed="false"><span class="ex-layer-name">Roti brioche U-pocket</span><span class="ex-layer-qty">3,5–4 cm</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="box" aria-pressed="false"><span class="ex-layer-name">Box genggam dan kertas roti</span><span class="ex-layer-qty">Food-grade</span></button></li>
-          </ul>
-        </div>
-        <div class="ex-stage span-7 is-exploded" data-variant="keju-melted">
-          <div class="ex-media">
-            <img class="ex-frame-img" src="assets/stills-light/keju-melted-exploded.webp" srcset="assets/stills-light/keju-melted-exploded-720.webp 720w, assets/stills-light/keju-melted-exploded.webp 1280w" sizes="(max-width: 639px) 92vw, 740px" alt="Tampilan urai lima lapisan roti bakar brioche Toastic Keju Melted" width="1280" height="720" loading="lazy" data-source="client" data-subject="Exploded view Keju Melted">
-            <div class="ex-sprite" aria-hidden="true"></div>
-            <div class="ex-dim" aria-hidden="true"></div>
-            <div class="ex-glow-layers" aria-hidden="true"></div>
-            <svg class="ex-hit-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Area sorot lapisan Keju Melted">
-              <g class="ex-hit-polygons"></g>
-              <g class="ex-leader" aria-hidden="true">
-                <polyline class="ex-leader-line" points=""></polyline>
-                <circle class="ex-leader-ring" r="18" cx="0" cy="0"></circle>
-                <circle class="ex-leader-dot" r="6" cx="0" cy="0"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 4: Single-Scroll Exploded View — Roti bakar Choco Melted -->
-  <section class="section variant-section" id="choco-melted" aria-labelledby="choco-melted-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="choco-melted-h">Varian roti bakar Choco Melted</h2>
-        <p>Ganache cokelat dituang tiga lapis sesudah brioche matang garing agar tetap lumer meski dibawa masuk ruang kelas ber-AC.</p>
-      </div>
-      <div class="grid variant-grid">
-        <div class="ex-ledger span-5">
-          <div class="ex-note" aria-live="polite">
-            <div class="ex-note__head">
-              <h3 class="ex-note__title" data-note-title>Resep roti bakar Choco Melted</h3>
-              <span class="ex-note__meta" data-note-meta>4 lapisan · Modal bahan ~Rp 10.250</span>
-            </div>
-            <p class="ex-note__desc" data-note-desc>Ganache dark compound chocolate mengilap yang dituang bertahap setelah roti matang, ditutup taburan choco chips renyah.</p>
-            <p class="ex-note__secret" data-note-secret>Tambahan 5 ml minyak nabati netral menurunkan titik beku cokelat sehingga ganache tetap lembut di suhu ruang kelas ber-AC.</p>
-          </div>
-          <ul class="ex-layers" aria-label="Lapisan Choco Melted">
-            <li><button class="ex-layer-btn" type="button" data-layer-id="choco-chips" aria-pressed="false"><span class="ex-layer-name">Choco chips dan crumbles</span><span class="ex-layer-qty">5 gr</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="choco-ganache" aria-pressed="false"><span class="ex-layer-name">Silky choco ganache</span><span class="ex-layer-qty">2,5 sdm</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="brioche" aria-pressed="false"><span class="ex-layer-name">Roti brioche U-pocket</span><span class="ex-layer-qty">3,5–4 cm</span></button></li>
-            <li><button class="ex-layer-btn" type="button" data-layer-id="box" aria-pressed="false"><span class="ex-layer-name">Box genggam dan kertas roti</span><span class="ex-layer-qty">Food-grade</span></button></li>
-          </ul>
-        </div>
-        <div class="ex-stage span-7 is-exploded" data-variant="choco-melted">
-          <div class="ex-media">
-            <img class="ex-frame-img" src="assets/stills-light/choco-melted-exploded.webp" srcset="assets/stills-light/choco-melted-exploded-720.webp 720w, assets/stills-light/choco-melted-exploded.webp 1280w" sizes="(max-width: 639px) 92vw, 740px" alt="Tampilan urai empat lapisan roti bakar brioche Toastic Choco Melted" width="1280" height="720" loading="lazy" data-source="client" data-subject="Exploded view Choco Melted">
-            <div class="ex-sprite" aria-hidden="true"></div>
-            <div class="ex-dim" aria-hidden="true"></div>
-            <div class="ex-glow-layers" aria-hidden="true"></div>
-            <svg class="ex-hit-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-label="Area sorot lapisan Choco Melted">
-              <g class="ex-hit-polygons"></g>
-              <g class="ex-leader" aria-hidden="true">
-                <polyline class="ex-leader-line" points=""></polyline>
-                <circle class="ex-leader-ring" r="18" cx="0" cy="0"></circle>
-                <circle class="ex-leader-dot" r="6" cx="0" cy="0"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 5: Dealt dark-band rhythm (#29251e warm espresso) — PO H-1 Workflow, Macro Triptych & Open Form -->
+  <!-- Screen 3: Dealt dark-band rhythm (#29251e warm espresso) — PO H-1 Workflow, Macro Triptych & Open Form -->
   <section class="section ground-inverse" id="cara-pesan" style="--hm: 2" aria-labelledby="pesan-h">
     <div class="wrap">
       <div class="grid">
@@ -360,14 +379,14 @@
         <div class="span-2 footer__col">
           <h3>Gurih</h3>
           <ul>
-            <li><a href="#egg-beef">Egg Beef</a></li>
-            <li><a href="#keju-melted">Keju Melted</a></li>
+            <li><a href="#egg-beef" data-variant-link="egg-beef">Egg Beef</a></li>
+            <li><a href="#keju-melted" data-variant-link="keju-melted">Keju Melted</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
           <h3>Manis</h3>
           <ul>
-            <li><a href="#choco-melted">Choco Melted</a></li>
+            <li><a href="#choco-melted" data-variant-link="choco-melted">Choco Melted</a></li>
             <li><a href="#dapur">Harga dan takaran</a></li>
           </ul>
         </div>

@@ -1,16 +1,50 @@
 /*
-  Toastic page CSS — strictly scoped to visual internals (.ex-stage exploded stage & glow overlays),
-  hero phone ratio, nav-cards thumbnails, macro strip, and the dealt picture-develops frame.
+  Toastic page CSS — strictly scoped to visual internals (hero video stage, horizontal
+  3-variant exploded carousel, real-shape glow overlays, nav-cards thumbnails, macro strip,
+  and the dealt picture-develops frame).
   Never overrides system.css / motion.css buttons, nav, grid, or hover micro-interactions.
 */
 
-/* Hero product trio stage: seamless blend on --p-bg (#f4efe5) */
-.hero--product .hero__stage > img.is-cutout {
-  object-fit: contain;
-  padding: 0;
+/* Hero product video stage: aligned to .wrap equal edges, crisp warm cream studio ground */
+.hero--product.hero--video .hero__stage--video:has(> img) {
+  margin-top: var(--s-6);
+  margin-inline: 0;
+  margin-bottom: calc(var(--s-5) - var(--hpadb, 64px));
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__stage--video > .hero-poster,
+.hero__stage--video > .hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 46%;
+  display: block;
+}
+.hero__stage--video > .hero-poster {
+  z-index: 0;
+}
+.hero__stage--video > .hero-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+  pointer-events: none;
+}
+.hero__stage--video.is-playing > .hero-video {
+  opacity: 1;
 }
 @media (max-width: 639px) {
-  .hero--product .hero__stage { aspect-ratio: 16 / 10; min-height: 200px; }
+  .hero--product.hero--video .hero__stage--video:has(> img) {
+    flex: none;
+    aspect-ratio: 16 / 10;
+    min-height: 220px;
+    margin-bottom: 0;
+  }
 }
 
 /* Active nav section indicator on single-scroll page */
@@ -25,18 +59,144 @@
 /* nav-cards menu panel height */
 .menu-card .panel { --p-h: 180px; }
 
-/* Variant sections: tight 1-screen editorial rhythm across 1440, 1024, 820, 768, 390 */
-.variant-section .section-head {
-  margin-bottom: var(--s-6);
+/* Unified 1-screen horizontal 3-variant slide showcase (#varian) */
+.vs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4) var(--gutter);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-5);
 }
-.variant-section .variant-grid {
+.variant-showcase .vs-head .section-head {
+  margin-bottom: 0;
+  gap: var(--s-2);
+  max-width: 580px;
+}
+.vs-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+.vs-markers {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+.vs-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h-sm);
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font: 500 var(--t-small)/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.vs-tab:hover {
+  color: var(--ink);
+  border-color: color-mix(in oklab, var(--ink) 42%, transparent);
+}
+.vs-tab[aria-current="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.vs-tab[aria-current="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: var(--s-2);
+  border-radius: 999px;
+  background: var(--p-bg);
+}
+
+.vs-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.vs-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.vs-arrow:hover {
+  background: var(--surface);
+  border-color: color-mix(in oklab, var(--ink) 40%, transparent);
+}
+.vs-arrow:active {
+  background: color-mix(in oklab, var(--ink) 10%, var(--bg));
+}
+.vs-counter {
+  font: 500 var(--t-small)/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-width: 5.5ch;
+  text-align: center;
+}
+
+/* Native horizontal scroll-snap carousel track */
+.vs-track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: manipulation;
+  min-width: 0;
+  width: 100%;
+}
+.vs-track::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vs-track {
+    scroll-behavior: smooth;
+  }
+}
+.vs-track:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 6px;
+  border-radius: var(--r-sm);
+}
+.vs-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  box-sizing: border-box;
+}
+.vs-slide .variant-grid {
   align-items: start;
 }
 
 /* Left recipe ledger (span-5): open type flush on container left line */
 .ex-ledger {
   display: grid;
-  gap: var(--s-5);
+  gap: var(--s-4);
   align-content: start;
   min-width: 0;
 }
@@ -68,7 +228,7 @@
 .ex-note__desc,
 .ex-note__secret {
   font-size: var(--t-body);
-  line-height: 1.5;
+  line-height: 1.48;
   color: var(--ink);
 }
 
@@ -155,7 +315,7 @@
 }
 @media (min-width: 1024px) {
   .ex-stage {
-    height: min(490px, 55svh);
+    aspect-ratio: 16 / 9;
   }
 }
 .ex-media {
@@ -199,7 +359,7 @@
   opacity: 1;
 }
 
-/* Active real-shape transparent PNG cutout mount */
+/* Active real-shape transparent WebP cutout mount */
 .ex-glow-layers {
   position: absolute;
   inset: 0;
@@ -321,13 +481,16 @@
 
 /* Tablet (640-1023px): keep every section cleanly inside 1 screen (1024px / 1180px) */
 @media (min-width: 640px) and (max-width: 1023px) {
-  .variant-section .section-head,
+  .vs-head {
+    margin-bottom: var(--s-4);
+    gap: var(--s-3);
+  }
   #cara-pesan .section-head,
   #dapur .section-head {
     margin-bottom: var(--s-4);
     gap: var(--s-2);
   }
-  .variant-section .variant-grid {
+  .vs-slide .variant-grid {
     gap: var(--s-4);
   }
   .ex-ledger {
@@ -372,16 +535,37 @@
   }
 }
 
-/* Phone (<= 639px): compact 1-screen fit with zero sideways overflow at 320px */
+/* Phone (<= 639px): compact fit with >=44px touch controls and zero sideways page overflow */
 @media (max-width: 639px) {
-  .variant-section .section-head,
+  .vs-head {
+    margin-bottom: var(--s-4);
+    gap: var(--s-3);
+    align-items: flex-start;
+  }
+  .vs-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .vs-tab {
+    min-height: 44px;
+    padding: 0 var(--s-3);
+  }
+  .vs-arrow {
+    width: 44px;
+    height: 44px;
+  }
   #cara-pesan .section-head,
   #dapur .section-head {
     margin-bottom: var(--s-4);
     gap: var(--s-2);
   }
-  .variant-section .variant-grid {
+  .vs-slide .variant-grid {
     gap: var(--s-4);
+  }
+  /* On phone show the exploded visual FIRST above the recipe ledger so swiping feels immediate */
+  .vs-slide .ex-stage {
+    order: -1;
   }
   .ex-ledger {
     gap: var(--s-3);
@@ -428,8 +612,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero__stage--video > .hero-video {
+    display: none;
+  }
   .ex-dim,
-  .ex-leader {
+  .ex-leader,
+  .vs-tab,
+  .vs-arrow {
     transition: none !important;
   }
 }
